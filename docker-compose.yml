@@ -1,0 +1,130 @@
+# Pipeline Big Data - Détection de fraude bancaire
+# Cluster : Kafka (KRaft) | HDFS 1 NameNode + 2 DataNodes | Spark 1 master + 2 workers
+name: fraud-pipeline
+
+x-spark-common: &spark-common
+  build: ./infra/spark
+  image: fraud-pipeline/spark:3.5.3
+  user: root
+  env_file: .env
+  volumes:
+    - ./common:/opt/app/common
+    - ./batch:/opt/app/batch
+    - ./streaming:/opt/app/streaming
+    - ./docs/results:/opt/app/docs/results
+  networks: [bigdata]
+
+x-datanode-common: &datanode-common
+  image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+  env_file: ./infra/hadoop/hadoop.env
+  environment:
+    SERVICE_PRECONDITION: "namenode:9870"
+  depends_on: [namenode]
+  networks: [bigdata]
+
+services:
+  # ------------------------------------------------------------ INGESTION
+  kafka:
+    image: apache/kafka:3.8.0
+    hostname: kafka
+    ports: ["9094:9094"]
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:9094
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:9094
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_RETENTION_HOURS: 168
+    volumes: [kafka_data:/var/lib/kafka/data]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+    networks: [bigdata]
+
+  kafka-init:            # crée le topic puis s'arrête
+    image: apache/kafka:3.8.0
+    depends_on:
+      kafka: {condition: service_healthy}
+    entrypoint: ["/bin/sh", "-c"]
+    command: >
+      "/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists
+      --topic $${KAFKA_TOPIC:-transactions} --partitions 3 --replication-factor 1 &&
+      /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --describe --topic $${KAFKA_TOPIC:-transactions}"
+    env_file: .env
+    networks: [bigdata]
+
+  producer:              # producteur Python (lancé à la demande, voir README)
+    build: ./ingestion
+    image: fraud-pipeline/producer:1.0
+    env_file: .env
+    depends_on:
+      kafka-init: {condition: service_completed_successfully}
+    profiles: ["producer"]
+    networks: [bigdata]
+
+  # ------------------------------------------------------------ STOCKAGE HDFS
+  namenode:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8
+    hostname: namenode
+    ports: ["9870:9870", "9000:9000"]
+    env_file: ./infra/hadoop/hadoop.env
+    environment:
+      CLUSTER_NAME: fraud-cluster
+    volumes: [namenode_data:/hadoop/dfs/name]
+    networks: [bigdata]
+
+  datanode1:
+    <<: *datanode-common
+    hostname: datanode1
+    volumes: [datanode1_data:/hadoop/dfs/data]     # volume persistant distinct
+
+  datanode2:
+    <<: *datanode-common
+    hostname: datanode2
+    volumes: [datanode2_data:/hadoop/dfs/data]     # volume persistant distinct
+
+  # ------------------------------------------------------------ TRAITEMENT SPARK
+  spark-master:
+    <<: *spark-common
+    hostname: spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master",
+              "--host", "spark-master", "--port", "7077", "--webui-port", "8080"]
+    ports: ["8080:8080", "7077:7077", "4040-4042:4040-4042"]
+    depends_on: [namenode, kafka]
+
+  spark-worker-1:
+    <<: *spark-common
+    hostname: spark-worker-1
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker",
+              "spark://spark-master:7077", "--cores", "${SPARK_WORKER_CORES:-3}",
+              "--memory", "${SPARK_WORKER_MEMORY:-3g}", "--webui-port", "8081"]
+    ports: ["8081:8081"]
+    depends_on: [spark-master]
+
+  spark-worker-2:
+    <<: *spark-common
+    hostname: spark-worker-2
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker",
+              "spark://spark-master:7077", "--cores", "${SPARK_WORKER_CORES:-3}",
+              "--memory", "${SPARK_WORKER_MEMORY:-3g}", "--webui-port", "8081"]
+    ports: ["8082:8081"]
+    depends_on: [spark-master]
+
+volumes:
+  kafka_data:
+  namenode_data:
+  datanode1_data:
+  datanode2_data:
+
+networks:
+  bigdata:
+    driver: bridge

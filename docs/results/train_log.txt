@@ -1,0 +1,45 @@
+Découpage : {
+  "train": 139864,
+  "train_fraudes": 4560,
+  "validation": 19982,
+  "validation_fraudes": 648,
+  "test": 40154,
+  "test_fraudes": 1304,
+  "coupure_train_valid": "2026-11-17T21:40:30+00:00",
+  "coupure_valid_test": "2026-11-20T21:36:37+00:00",
+  "poids_fraude": 15.336,
+  "poids_normal": 0.517
+}
+Baseline : {'tp': 649, 'fp': 262, 'fn': 655, 'tn': 38588, 'precision': 0.7124, 'recall': 0.4977, 'f1': 0.586, 'accuracy': 0.9772, 'model': 'baseline_regle', 'nom': 'Référence : règle métier', 'seuil': None, 'auc_pr': None, 'auc_roc': None, 'train_s': 0}
+logistic_regression: valid AUC-PR=0.789  test={'tp': 1151, 'fp': 2800, 'fn': 153, 'tn': 36050, 'precision': 0.2913, 'recall': 0.8827, 'f1': 0.4381, 'accuracy': 0.9265, 'auc_pr': 0.7955, 'auc_roc': 0.9568, 'model': 'logistic_regression', 'nom': 'Régression logistique', 'seuil': 0.5, 'train_s': 11.0, 'valid_auc_pr': 0.789, 'params': {'maxIter': 100, 'regParam': 0.01, 'elasticNetParam': 0.0}}
+random_forest: valid AUC-PR=0.7846  test={'tp': 1126, 'fp': 1786, 'fn': 178, 'tn': 37064, 'precision': 0.3867, 'recall': 0.8635, 'f1': 0.5342, 'accuracy': 0.9511, 'auc_pr': 0.783, 'auc_roc': 0.9564, 'model': 'random_forest', 'nom': 'Random Forest', 'seuil': 0.5, 'train_s': 17.8, 'valid_auc_pr': 0.7846, 'params': {'numTrees': 100, 'maxDepth': 8}}
+gbt: valid AUC-PR=0.8093  test={'tp': 1146, 'fp': 2096, 'fn': 158, 'tn': 36754, 'precision': 0.3535, 'recall': 0.8788, 'f1': 0.5042, 'accuracy': 0.9439, 'auc_pr': 0.8083, 'auc_roc': 0.9568, 'model': 'gbt', 'nom': 'Gradient-Boosted Trees', 'seuil': 0.5, 'train_s': 29.7, 'valid_auc_pr': 0.8093, 'params': {'maxIter': 50, 'maxDepth': 5, 'stepSize': 0.1}}
+Tuning de gbt - grille : {'maxDepth': [3, 5, 7], 'stepSize': [0.1, 0.2]}
+   {'params': {'maxDepth': 3, 'stepSize': 0.1}, 'auc_pr': 0.796, 'auc_roc': 0.964, 'f1_seuil_0.5': 0.4661, 'train_s': 20.1}
+   {'params': {'maxDepth': 3, 'stepSize': 0.2}, 'auc_pr': 0.8113, 'auc_roc': 0.9658, 'f1_seuil_0.5': 0.4839, 'train_s': 21.3}
+   {'params': {'maxDepth': 5, 'stepSize': 0.1}, 'auc_pr': 0.8093, 'auc_roc': 0.9616, 'f1_seuil_0.5': 0.5157, 'train_s': 32.2}
+   {'params': {'maxDepth': 5, 'stepSize': 0.2}, 'auc_pr': 0.8128, 'auc_roc': 0.9601, 'f1_seuil_0.5': 0.5239, 'train_s': 27.8}
+   {'params': {'maxDepth': 7, 'stepSize': 0.1}, 'auc_pr': 0.7964, 'auc_roc': 0.9476, 'f1_seuil_0.5': 0.546, 'train_s': 40.0}
+   {'params': {'maxDepth': 7, 'stepSize': 0.2}, 'auc_pr': 0.7814, 'auc_roc': 0.9453, 'f1_seuil_0.5': 0.5568, 'train_s': 42.2}
+Contrôle cohérence seuil : 0 écart(s)
+Modèle sauvegardé : /home/claude/localtest/models/v20261126_224007 (+ latest)
+{
+  "tp": 866,
+  "fp": 129,
+  "fn": 438,
+  "tn": 38721,
+  "precision": 0.8704,
+  "recall": 0.6641,
+  "f1": 0.7534,
+  "accuracy": 0.9859,
+  "auc_pr": 0.8091,
+  "auc_roc": 0.954,
+  "model": "gbt_tuned",
+  "nom": "Gradient-Boosted Trees (r\u00e9gl\u00e9)",
+  "seuil": 0.95,
+  "params": {
+    "maxIter": 50,
+    "maxDepth": 5,
+    "stepSize": 0.2
+  }
+}

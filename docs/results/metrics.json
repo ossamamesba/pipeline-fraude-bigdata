@@ -1,0 +1,568 @@
+{
+  "split": {
+    "train": 70201,
+    "train_fraudes": 2253,
+    "validation": 10203,
+    "validation_fraudes": 324,
+    "test": 20146,
+    "test_fraudes": 645,
+    "coupure_train_valid": "2026-11-17T22:35:44+00:00",
+    "coupure_valid_test": "2026-11-20T23:12:14+00:00",
+    "poids_fraude": 15.579,
+    "poids_normal": 0.517
+  },
+  "comparison": [
+    {
+      "tp": 316,
+      "fp": 130,
+      "fn": 329,
+      "tn": 19371,
+      "precision": 0.7085,
+      "recall": 0.4899,
+      "f1": 0.5793,
+      "accuracy": 0.9772,
+      "model": "baseline_regle",
+      "nom": "Référence : règle métier",
+      "seuil": null,
+      "auc_pr": null,
+      "auc_roc": null,
+      "train_s": 0
+    },
+    {
+      "tp": 571,
+      "fp": 1463,
+      "fn": 74,
+      "tn": 18038,
+      "precision": 0.2807,
+      "recall": 0.8853,
+      "f1": 0.4263,
+      "accuracy": 0.9237,
+      "auc_pr": 0.7782,
+      "auc_roc": 0.9606,
+      "model": "logistic_regression",
+      "nom": "Régression logistique",
+      "seuil": 0.5,
+      "train_s": 113.7,
+      "valid_auc_pr": 0.8083,
+      "params": {
+        "maxIter": 50,
+        "regParam": 0.01,
+        "elasticNetParam": 0.0
+      }
+    },
+    {
+      "tp": 543,
+      "fp": 773,
+      "fn": 102,
+      "tn": 18728,
+      "precision": 0.4126,
+      "recall": 0.8419,
+      "f1": 0.5538,
+      "accuracy": 0.9566,
+      "auc_pr": 0.7576,
+      "auc_roc": 0.96,
+      "model": "random_forest",
+      "nom": "Random Forest",
+      "seuil": 0.5,
+      "train_s": 67.0,
+      "valid_auc_pr": 0.7872,
+      "params": {
+        "numTrees": 40,
+        "maxDepth": 8
+      }
+    },
+    {
+      "tp": 558,
+      "fp": 987,
+      "fn": 87,
+      "tn": 18514,
+      "precision": 0.3612,
+      "recall": 0.8651,
+      "f1": 0.5096,
+      "accuracy": 0.9467,
+      "auc_pr": 0.7841,
+      "auc_roc": 0.9605,
+      "model": "gbt",
+      "nom": "Gradient-Boosted Trees",
+      "seuil": 0.5,
+      "train_s": 116.0,
+      "valid_auc_pr": 0.8004,
+      "params": {
+        "maxIter": 25,
+        "maxDepth": 5,
+        "stepSize": 0.2
+      }
+    },
+    {
+      "tp": 459,
+      "fp": 97,
+      "fn": 186,
+      "tn": 19404,
+      "precision": 0.8255,
+      "recall": 0.7116,
+      "f1": 0.7644,
+      "accuracy": 0.986,
+      "auc_pr": 0.8045,
+      "auc_roc": 0.9622,
+      "model": "logistic_regression_tuned",
+      "nom": "Régression logistique (réglé)",
+      "seuil": 0.9,
+      "params": {
+        "maxIter": 50,
+        "regParam": 0.001,
+        "elasticNetParam": 0.0
+      }
+    }
+  ],
+  "tuning": [
+    {
+      "params": {
+        "regParam": 0.001
+      },
+      "auc_pr": 0.8298,
+      "auc_roc": 0.9762,
+      "f1_seuil_0.5": 0.4667,
+      "train_s": 63.8
+    },
+    {
+      "params": {
+        "regParam": 0.01
+      },
+      "auc_pr": 0.8083,
+      "auc_roc": 0.9739,
+      "f1_seuil_0.5": 0.4403,
+      "train_s": 39.6
+    },
+    {
+      "params": {
+        "regParam": 0.1
+      },
+      "auc_pr": 0.7853,
+      "auc_roc": 0.9701,
+      "f1_seuil_0.5": 0.4311,
+      "train_s": 26.6
+    }
+  ],
+  "best_model": {
+    "tp": 459,
+    "fp": 97,
+    "fn": 186,
+    "tn": 19404,
+    "precision": 0.8255,
+    "recall": 0.7116,
+    "f1": 0.7644,
+    "accuracy": 0.986,
+    "auc_pr": 0.8045,
+    "auc_roc": 0.9622,
+    "model": "logistic_regression_tuned",
+    "nom": "Régression logistique (réglé)",
+    "seuil": 0.9,
+    "params": {
+      "maxIter": 50,
+      "regParam": 0.001,
+      "elasticNetParam": 0.0
+    }
+  },
+  "feature_importance": [
+    [
+      "f2",
+      0.1665
+    ],
+    [
+      "f10",
+      0.08
+    ],
+    [
+      "f5",
+      0.0735
+    ],
+    [
+      "f11",
+      0.0579
+    ],
+    [
+      "f8",
+      0.0577
+    ],
+    [
+      "f6",
+      0.0566
+    ],
+    [
+      "f22",
+      0.0529
+    ],
+    [
+      "f14",
+      0.0448
+    ],
+    [
+      "f12",
+      0.0422
+    ],
+    [
+      "f21",
+      0.0401
+    ],
+    [
+      "f19",
+      0.0362
+    ],
+    [
+      "f24",
+      0.036
+    ],
+    [
+      "f4",
+      0.0354
+    ],
+    [
+      "f23",
+      0.0354
+    ],
+    [
+      "f16",
+      0.0344
+    ]
+  ],
+  "threshold_curve": [
+    {
+      "seuil": 0.1,
+      "fp": 8086,
+      "fn": 23,
+      "precision": 0.0714,
+      "recall": 0.9643,
+      "f1": 0.133
+    },
+    {
+      "seuil": 0.2,
+      "fp": 4583,
+      "fn": 31,
+      "precision": 0.1181,
+      "recall": 0.9519,
+      "f1": 0.2102
+    },
+    {
+      "seuil": 0.3,
+      "fp": 2952,
+      "fn": 46,
+      "precision": 0.1687,
+      "recall": 0.9287,
+      "f1": 0.2855
+    },
+    {
+      "seuil": 0.4,
+      "fp": 1982,
+      "fn": 60,
+      "precision": 0.2279,
+      "recall": 0.907,
+      "f1": 0.3643
+    },
+    {
+      "seuil": 0.5,
+      "fp": 1295,
+      "fn": 72,
+      "precision": 0.3067,
+      "recall": 0.8884,
+      "f1": 0.456
+    },
+    {
+      "seuil": 0.6,
+      "fp": 823,
+      "fn": 85,
+      "precision": 0.4049,
+      "recall": 0.8682,
+      "f1": 0.5523
+    },
+    {
+      "seuil": 0.7,
+      "fp": 516,
+      "fn": 102,
+      "precision": 0.5127,
+      "recall": 0.8419,
+      "f1": 0.6373
+    },
+    {
+      "seuil": 0.8,
+      "fp": 274,
+      "fn": 133,
+      "precision": 0.6514,
+      "recall": 0.7938,
+      "f1": 0.7156
+    },
+    {
+      "seuil": 0.9,
+      "fp": 97,
+      "fn": 186,
+      "precision": 0.8255,
+      "recall": 0.7116,
+      "f1": 0.7644
+    }
+  ],
+  "false_positives": [
+    {
+      "transaction_id": "a270fddd-c725-9cd3-64ba-afe255e6461a",
+      "amount": 3151.6,
+      "customer_avg_amount": 72.73,
+      "merchant_category": "jewelry",
+      "channel": "online",
+      "country": "NG",
+      "home_country": "FR",
+      "card_present": 0,
+      "tx_count_24h": 9,
+      "hour_of_day": 19,
+      "p_fraud": 0.9999999999999999
+    },
+    {
+      "transaction_id": "cb07f8f9-eef1-d418-df11-1550e1caa106",
+      "amount": 356.61,
+      "customer_avg_amount": 13.59,
+      "merchant_category": "electronics",
+      "channel": "online",
+      "country": "FR",
+      "home_country": "FR",
+      "card_present": 0,
+      "tx_count_24h": 11,
+      "hour_of_day": 21,
+      "p_fraud": 0.9999999945062216
+    },
+    {
+      "transaction_id": "ca74ff35-18bf-03b4-7696-f673ba1ea340",
+      "amount": 313.86,
+      "customer_avg_amount": 103.84,
+      "merchant_category": "online_gaming",
+      "channel": "pos",
+      "country": "US",
+      "home_country": "FR",
+      "card_present": 1,
+      "tx_count_24h": 8,
+      "hour_of_day": 2,
+      "p_fraud": 0.9917070625689778
+    },
+    {
+      "transaction_id": "2f7b655d-4480-8134-3d34-8b49ddb99607",
+      "amount": 78.93,
+      "customer_avg_amount": 22.16,
+      "merchant_category": "grocery",
+      "channel": "online",
+      "country": "RU",
+      "home_country": "FR",
+      "card_present": 0,
+      "tx_count_24h": 13,
+      "hour_of_day": 2,
+      "p_fraud": 0.9893595840107348
+    },
+    {
+      "transaction_id": "4073ec8e-6ca9-9797-f200-770b669199d9",
+      "amount": 131.6,
+      "customer_avg_amount": 27.46,
+      "merchant_category": "transfer",
+      "channel": "online",
+      "country": "RU",
+      "home_country": "FR",
+      "card_present": 0,
+      "tx_count_24h": 0,
+      "hour_of_day": 12,
+      "p_fraud": 0.9862074694544614
+    },
+    {
+      "transaction_id": "c5885bae-24b1-22aa-0ae3-685b7eddf210",
+      "amount": 19.56,
+      "customer_avg_amount": 19.22,
+      "merchant_category": "travel",
+      "channel": "atm",
+      "country": "US",
+      "home_country": "ES",
+      "card_present": 1,
+      "tx_count_24h": 12,
+      "hour_of_day": 2,
+      "p_fraud": 0.985942331659201
+    },
+    {
+      "transaction_id": "94b20394-09d5-76ee-0db2-53882b96ec8c",
+      "amount": 284.49,
+      "customer_avg_amount": 98.35,
+      "merchant_category": "transfer",
+      "channel": "online",
+      "country": "FR",
+      "home_country": "FR",
+      "card_present": 0,
+      "tx_count_24h": 15,
+      "hour_of_day": 1,
+      "p_fraud": 0.9845739805761814
+    },
+    {
+      "transaction_id": "871227e3-eafe-65c3-5eb7-85dd2171901d",
+      "amount": 349.78,
+      "customer_avg_amount": 53.62,
+      "merchant_category": "electronics",
+      "channel": "online",
+      "country": "FR",
+      "home_country": "FR",
+      "card_present": 0,
+      "tx_count_24h": 2,
+      "hour_of_day": 20,
+      "p_fraud": 0.9817443103650063
+    },
+    {
+      "transaction_id": "c0d03c0d-ab52-c23b-d06f-36b43bf36931",
+      "amount": 325.17,
+      "customer_avg_amount": 101.07,
+      "merchant_category": "electronics",
+      "channel": "online",
+      "country": "FR",
+      "home_country": "FR",
+      "card_present": 0,
+      "tx_count_24h": 10,
+      "hour_of_day": 5,
+      "p_fraud": 0.9814007434420342
+    },
+    {
+      "transaction_id": "b9c4c2e7-a35d-f8dc-091d-a202bf982877",
+      "amount": 588.0,
+      "customer_avg_amount": 96.79,
+      "merchant_category": "jewelry",
+      "channel": "pos",
+      "country": "MA",
+      "home_country": "MA",
+      "card_present": 1,
+      "tx_count_24h": 6,
+      "hour_of_day": 13,
+      "p_fraud": 0.978947427152615
+    }
+  ],
+  "false_negatives": [
+    {
+      "transaction_id": "d94611c8-2a68-8751-914a-3861a99ebb75",
+      "amount": 11.87,
+      "customer_avg_amount": 40.2,
+      "merchant_category": "grocery",
+      "channel": "pos",
+      "country": "FR",
+      "home_country": "FR",
+      "card_present": 1,
+      "tx_count_24h": 0,
+      "hour_of_day": 7,
+      "p_fraud": 0.0053933602729097085
+    },
+    {
+      "transaction_id": "9f4f278b-65b2-c976-9752-7bc0c3723470",
+      "amount": 10.24,
+      "customer_avg_amount": 22.67,
+      "merchant_category": "restaurant",
+      "channel": "pos",
+      "country": "FR",
+      "home_country": "FR",
+      "card_present": 1,
+      "tx_count_24h": 6,
+      "hour_of_day": 16,
+      "p_fraud": 0.021639612568845723
+    },
+    {
+      "transaction_id": "2893f49e-1177-3480-987a-6972913c3005",
+      "amount": 63.65,
+      "customer_avg_amount": 115.32,
+      "merchant_category": "restaurant",
+      "channel": "pos",
+      "country": "FR",
+      "home_country": "FR",
+      "card_present": 1,
+      "tx_count_24h": 4,
+      "hour_of_day": 13,
+      "p_fraud": 0.022180931497941536
+    },
+    {
+      "transaction_id": "238147bb-03f4-5cf5-fe31-11e48e673a41",
+      "amount": 27.35,
+      "customer_avg_amount": 30.26,
+      "merchant_category": "fuel",
+      "channel": "contactless",
+      "country": "ES",
+      "home_country": "ES",
+      "card_present": 1,
+      "tx_count_24h": 5,
+      "hour_of_day": 15,
+      "p_fraud": 0.0261560086831516
+    },
+    {
+      "transaction_id": "d3de5c8c-913e-58c5-7fd4-69a2eb1c1aeb",
+      "amount": 44.89,
+      "customer_avg_amount": 45.63,
+      "merchant_category": "fuel",
+      "channel": "pos",
+      "country": "BE",
+      "home_country": "BE",
+      "card_present": 1,
+      "tx_count_24h": 3,
+      "hour_of_day": 22,
+      "p_fraud": 0.027088430200224778
+    },
+    {
+      "transaction_id": "313edc70-9275-78b6-4031-d652fd2e22ea",
+      "amount": 6.2,
+      "customer_avg_amount": 24.44,
+      "merchant_category": "fuel",
+      "channel": "pos",
+      "country": "FR",
+      "home_country": "FR",
+      "card_present": 1,
+      "tx_count_24h": 4,
+      "hour_of_day": 0,
+      "p_fraud": 0.028722280462045502
+    },
+    {
+      "transaction_id": "be7e2a0c-2937-c122-0043-297ada9cca78",
+      "amount": 61.81,
+      "customer_avg_amount": 68.37,
+      "merchant_category": "fashion",
+      "channel": "contactless",
+      "country": "FR",
+      "home_country": "FR",
+      "card_present": 1,
+      "tx_count_24h": 2,
+      "hour_of_day": 23,
+      "p_fraud": 0.03666754365261671
+    },
+    {
+      "transaction_id": "632828d2-4eb2-42a5-c8d9-b4d0855e8abf",
+      "amount": 65.95,
+      "customer_avg_amount": 99.05,
+      "merchant_category": "fuel",
+      "channel": "pos",
+      "country": "FR",
+      "home_country": "FR",
+      "card_present": 1,
+      "tx_count_24h": 6,
+      "hour_of_day": 19,
+      "p_fraud": 0.040319922090154
+    },
+    {
+      "transaction_id": "cc43cc22-6d58-27f6-9372-93e0ecaf80df",
+      "amount": 37.22,
+      "customer_avg_amount": 26.41,
+      "merchant_category": "grocery",
+      "channel": "contactless",
+      "country": "FR",
+      "home_country": "FR",
+      "card_present": 1,
+      "tx_count_24h": 3,
+      "hour_of_day": 0,
+      "p_fraud": 0.043996718741934004
+    },
+    {
+      "transaction_id": "550af006-9192-eebc-3b70-26652b7ccb7b",
+      "amount": 32.88,
+      "customer_avg_amount": 19.39,
+      "merchant_category": "fuel",
+      "channel": "pos",
+      "country": "FR",
+      "home_country": "FR",
+      "card_present": 1,
+      "tx_count_24h": 4,
+      "hour_of_day": 13,
+      "p_fraud": 0.04641238022248417
+    }
+  ],
+  "version": "v20261127_004546",
+  "duree_totale_s": 849.2
+}
